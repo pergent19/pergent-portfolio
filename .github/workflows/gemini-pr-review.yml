@@ -19,10 +19,10 @@ jobs:
 
       - name: Fetch PR base branch
         env:
-          BASE_REF: ${{ github.base_ref }}
+          BASE_REF: ${{ github.base_ref || github.event.pull_request.base.ref }}
         run: |
           test -n "$BASE_REF"
-          git fetch --no-tags --depth=1 origin "$BASE_REF"
+          git fetch --no-tags origin "$BASE_REF"
 
       - uses: actions/setup-python@v5
         with:
@@ -37,5 +37,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-          BASE_REF: ${{ github.base_ref }}
+          BASE_REF: ${{ github.base_ref || github.event.pull_request.base.ref }}
         run: python .github/scripts/review_pr.py

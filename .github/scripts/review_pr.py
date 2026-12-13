@@ -3,9 +3,10 @@ import re
 import subprocess
 import requests
 from google import genai
+from google.genai import types
 
 base_ref = os.environ.get("BASE_REF", "").strip()
-if not re.fullmatch(r"[A-Za-z0-9._/-]+", base_ref):
+if not base_ref or base_ref.startswith("-") or not re.fullmatch(r"[A-Za-z0-9._/-]+", base_ref):
     raise ValueError(f"Invalid BASE_REF: {base_ref!r}")
 
 # 1. Grab the PR diff, excluding lockfiles and build artifacts
@@ -38,8 +39,11 @@ safe_diff = "".join(kept_lines)
 if truncated:
     safe_diff += "\n...[Diff truncated cleanly by line for size]...\n"
 
-# 3. Send a single review request to Gemini
-client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+# 3. Send a single review request to Gemini with a 60s HTTP timeout (in ms)
+client = genai.Client(
+    api_key=os.environ["GEMINI_API_KEY"],
+    http_options=types.HttpOptions(timeout=60_000),
+)
 prompt = (
     "You are a senior software engineer reviewing a GitHub Pull Request.\n"
     "Analyze the diff below for:\n"
