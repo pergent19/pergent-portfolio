@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import Skills from './Skills'
 import './About.css'
-import Timeline from './Timelime'
+import Timeline from './Timeline'
 
 const MemoizedSkills = memo(Skills);
 const MemoizedTimeline = memo(Timeline);
@@ -19,6 +19,8 @@ const About = () => {
             <div className='about-image-container'>
                 <img src={`${process.env.PUBLIC_URL}/images/dp_2.jpg`} alt="Skills" className="about-image" />
             </div>
+        </div>
+        <div className='timeline-wrapper'>
             <MemoizedTimeline />
         </div>
         <MemoizedSkills />
