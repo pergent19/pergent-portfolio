@@ -5,7 +5,7 @@ const Landing = () => {
   return (
     <div className='landing-container' id='home'>
         <div className='landing-header-text'>
-            <h1>Hello! I'm Pergent. 👋</h1>
+            <h1>Hello! I'm Perg. 👋</h1>
             <p>I'm a <span>full-stack developer</span> specializing in <span>MERN</span> <small className='nanum-pen-script-regular'>(MongoDB, Express.js, React.js, Node.js)</small>   <br /> technologies, driven by a passion for creating compelling and user-friendly experiences. ✨</p>
         </div>
         <div className='landing-image'>
